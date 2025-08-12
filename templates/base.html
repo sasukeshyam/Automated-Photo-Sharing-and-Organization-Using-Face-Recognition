@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FaceApp{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .btn-primary {
+            background-color: #1A365D;
+            color: white;
+        }
+        .btn-accent {
+            background-color: #FF6B6B;
+            color: white;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold text-gray-800">FaceApp</a>
+            <nav>
+                <ul class="flex space-x-6">
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'images:group-image-list' %}" class="text-gray-700 hover:text-blue-600">Upload</a></li>
+                        <li><a href="{% url 'images:user-gallery-list' %}" class="text-gray-700 hover:text-blue-600">My Gallery</a></li>
+                        <li><a href="{% url 'users:profile' %}" class="text-gray-700 hover:text-blue-600">Profile</a></li>
+                        {% if user.is_admin or user.is_staff %}
+                            <li><a href="{% url 'admin:index' %}" class="text-gray-700 hover:text-blue-600">Admin</a></li>
+                        {% endif %}
+                        <li>
+                            <form method="post" action="{% url 'users:logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-accent px-4 py-2 rounded">Logout</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'users:login' %}" class="text-gray-700 hover:text-blue-600">Login</a></li>
+                        <li><a href="{% url 'users:register' %}" class="btn-primary px-4 py-2 rounded">Register</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2">FaceApp</h3>
+                    <p>Find yourself in group photos with face recognition technology.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-2">Quick Links</h4>
+                    <ul class="space-y-1">
+                        <li><a href="/" class="hover:text-blue-300">Home</a></li>
+                        <li><a href="{% url 'images:user-gallery-list' %}" class="hover:text-blue-300">My Gallery</a></li>
+                        <li><a href="{% url 'users:profile' %}" class="hover:text-blue-300">Profile</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700 text-center">
+                <p>&copy; {% now "Y" %} FaceApp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
